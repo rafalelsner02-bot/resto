@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, gallery } from '../lib/site';
+---
+<Base title="Gallery" description={`Photos of the food, dining room and team at ${site.name}.`}>
+  <div class="mx-auto max-w-6xl px-4 pt-10">
+    <h1 class="text-4xl font-bold md:text-5xl">Gallery</h1>
+    <ul class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+      {gallery.images.map((img, i) => (
+        <li>
+          <button type="button" class="block w-full overflow-hidden rounded-lg" data-lightbox={i} aria-label={`Enlarge photo ${i + 1}: ${img.alt}`}>
+            <img src={img.src} alt={img.alt} width="800" height="600" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover transition hover:scale-105" />
+          </button>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-8"><a href={gallery.instagram} target="_blank" rel="noopener" class="btn btn-secondary">More on Instagram</a></p>
+  </div>
+
+  <dialog id="lightbox" class="m-auto max-h-[92vh] max-w-[94vw] rounded-xl bg-ink p-2 text-cream backdrop:bg-black/80" aria-label="Photo viewer">
+    <img id="lb-img" src="" alt="" class="max-h-[80vh] max-w-full rounded-lg" />
+    <div class="on-dark mt-2 flex items-center justify-between gap-2">
+      <button type="button" id="lb-prev" class="btn btn-secondary">Previous</button>
+      <button type="button" id="lb-close" class="btn btn-primary">Close</button>
+      <button type="button" id="lb-next" class="btn btn-secondary">Next</button>
+    </div>
+  </dialog>
+  <script define:vars={{ images: gallery.images }}>
+    const dlg = document.getElementById('lightbox'), img = document.getElementById('lb-img');
+    let i = 0, opener = null;
+    const show = (n) => { i = (n + images.length) % images.length; img.src = images[i].src; img.alt = images[i].alt; };
+    document.querySelectorAll('[data-lightbox]').forEach((b) => b.addEventListener('click', () => { opener = b; show(Number(b.dataset.lightbox)); dlg.showModal(); }));
+    document.getElementById('lb-prev').addEventListener('click', () => show(i - 1));
+    document.getElementById('lb-next').addEventListener('click', () => show(i + 1));
+    document.getElementById('lb-close').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
+    dlg.addEventListener('close', () => opener && opener.focus());
+  </script>
+</Base>

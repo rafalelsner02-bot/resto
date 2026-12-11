@@ -1,0 +1,6 @@
+---
+import { site } from '../lib/site';
+---
+<ul class="flex flex-wrap gap-3">
+  {site.delivery.map((d) => <li><a href={d.url} target="_blank" rel="noopener" class="btn btn-secondary">Order on {d.name}</a></li>)}
+</ul>

@@ -1,0 +1,42 @@
+---
+import { site, bookingUrl, bookingExternal } from '../lib/site';
+const nav = [
+  { href: '/', label: 'Home' }, { href: '/menu', label: 'Menu' }, { href: '/about', label: 'About' },
+  { href: '/gallery', label: 'Gallery' }, { href: '/reservations', label: 'Reservations' }, { href: '/contact', label: 'Contact' },
+];
+const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<header class="sticky top-0 z-50 border-b border-line bg-cream/95 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+    <a href="/" class="font-display text-2xl font-bold tracking-tight" aria-label={`${site.name} home`}>
+      Recipe<span class="text-chilli">Secrets</span>
+    </a>
+    <nav aria-label="Main" class="hidden items-center gap-6 md:flex">
+      {nav.map((n) => <a href={n.href} aria-current={here === n.href ? 'page' : undefined} class={`py-2 text-sm font-medium hover:text-chilli ${here === n.href ? 'border-b-2 border-chilli' : ''}`}>{n.label}</a>)}
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href={bookingUrl} class="btn btn-primary hidden !py-2 text-sm sm:inline-flex" {...(bookingExternal ? { target: '_blank', rel: 'noopener' } : {})}>Book a table</a>
+      <button id="menu-btn" type="button" class="btn btn-secondary !px-3 md:hidden" aria-expanded="false" aria-controls="mobile-nav">
+        <span class="sr-only">Menu</span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="mobile-nav" aria-label="Mobile" class="hidden border-t border-line bg-cream md:hidden">
+    <ul class="mx-auto max-w-6xl px-4 py-2">
+      {nav.map((n) => <li><a href={n.href} aria-current={here === n.href ? 'page' : undefined} class="block border-b border-line py-3 text-lg font-medium last:border-0">{n.label}</a></li>)}
+    </ul>
+  </nav>
+</header>
+<script>
+  const btn = document.getElementById('menu-btn')!;
+  const nav = document.getElementById('mobile-nav')!;
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    nav.classList.toggle('hidden', open);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { btn.click(); btn.focus(); }
+  });
+</script>

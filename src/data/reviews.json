@@ -1,0 +1,8 @@
+{
+  "_note": "SAMPLE quotes only. Replace with real reviews supplied by the owner, then set sample to false.",
+  "reviews": [
+    { "text": "[SAMPLE QUOTE - REPLACE] A real customer review goes here.", "name": "[REPLACE: customer name]", "source": "Google", "sample": true },
+    { "text": "[SAMPLE QUOTE - REPLACE] Another real customer review goes here.", "name": "[REPLACE: customer name]", "source": "Instagram", "sample": true },
+    { "text": "[SAMPLE QUOTE - REPLACE] A third real customer review goes here.", "name": "[REPLACE: customer name]", "source": "Facebook", "sample": true }
+  ]
+}

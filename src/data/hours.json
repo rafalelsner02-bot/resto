@@ -1,0 +1,17 @@
+{
+  "timezone": "Asia/Singapore",
+  "weekly": [
+    { "day": "Monday", "closed": true },
+    { "day": "Tuesday", "periods": [{ "open": "11:30", "close": "15:00" }, { "open": "17:30", "close": "22:00" }] },
+    { "day": "Wednesday", "periods": [{ "open": "11:30", "close": "15:00" }, { "open": "17:30", "close": "22:00" }] },
+    { "day": "Thursday", "periods": [{ "open": "11:30", "close": "15:00" }, { "open": "17:30", "close": "22:00" }] },
+    { "day": "Friday", "periods": [{ "open": "11:30", "close": "15:00" }, { "open": "17:30", "close": "22:30" }] },
+    { "day": "Saturday", "periods": [{ "open": "11:30", "close": "22:30" }] },
+    { "day": "Sunday", "periods": [{ "open": "11:30", "close": "21:30" }] }
+  ],
+  "special": [
+    { "date": "2026-12-25", "label": "Christmas Day", "closed": true },
+    { "date": "2027-01-01", "label": "New Year's Day", "periods": [{ "open": "12:00", "close": "17:00" }] }
+  ],
+  "holidayNote": "[REPLACE: public holiday hours note, e.g. Open on most public holidays; see special dates above.]"
+}

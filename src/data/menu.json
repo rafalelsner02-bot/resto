@@ -1,0 +1,41 @@
+{
+  "_note": "Placeholder menu. tags: vegetarian, vegan, spicy, nuts, signature. image is optional (path under /images/). featured:true shows on the home page.",
+  "categories": [
+    {
+      "id": "starters",
+      "name": "Starters",
+      "dishes": [
+        { "name": "Secret Spring Rolls", "description": "[REPLACE: one-line description]", "price": 9, "tags": ["vegetarian"], "image": "/images/dish-1.svg", "featured": true },
+        { "name": "Grandma's Satay", "description": "[REPLACE: one-line description]", "price": 12, "tags": ["nuts", "spicy"] },
+        { "name": "Crispy Tofu Bites", "description": "[REPLACE: one-line description]", "price": 8, "tags": ["vegan"] }
+      ]
+    },
+    {
+      "id": "mains",
+      "name": "Mains",
+      "dishes": [
+        { "name": "The Signature Curry", "description": "[REPLACE: one-line description]", "price": 22, "tags": ["signature", "spicy"], "image": "/images/dish-2.svg", "featured": true },
+        { "name": "Slow-Braised Pork Belly", "description": "[REPLACE: one-line description]", "price": 24, "tags": ["signature"], "image": "/images/dish-3.svg", "featured": true },
+        { "name": "Wok-Fried Noodles", "description": "[REPLACE: one-line description]", "price": 16, "tags": [], "image": "/images/dish-4.svg", "featured": true },
+        { "name": "Garden Rice Bowl", "description": "[REPLACE: one-line description]", "price": 15, "tags": ["vegan"] }
+      ]
+    },
+    {
+      "id": "desserts",
+      "name": "Desserts",
+      "dishes": [
+        { "name": "Pandan Cake", "description": "[REPLACE: one-line description]", "price": 8, "tags": ["vegetarian"], "image": "/images/dish-5.svg", "featured": true },
+        { "name": "Coconut Ice Cream", "description": "[REPLACE: one-line description]", "price": 7, "tags": ["vegetarian", "nuts"] }
+      ]
+    },
+    {
+      "id": "drinks",
+      "name": "Drinks",
+      "dishes": [
+        { "name": "House Iced Tea", "description": "[REPLACE: one-line description]", "price": 5, "tags": ["vegan"] },
+        { "name": "Fresh Lime Juice", "description": "[REPLACE: one-line description]", "price": 5, "tags": ["vegan"] },
+        { "name": "Sparkling Water", "description": "[REPLACE: one-line description]", "price": 4, "tags": ["vegan"] }
+      ]
+    }
+  ]
+}

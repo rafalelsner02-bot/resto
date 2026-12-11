@@ -1,0 +1,34 @@
+---
+import SocialIcons from './SocialIcons.astro';
+import { site, hours, directionsUrl } from '../lib/site';
+import { fmtPeriods } from '../lib/hours';
+---
+<footer class="on-dark mt-16 bg-ink text-cream">
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-4">
+    <div>
+      <p class="font-display text-2xl font-bold">Recipe<span class="text-saffron">Secrets</span></p>
+      <p class="mt-2 text-sm text-cream/80">{site.tagline}</p>
+      <div class="mt-4"><SocialIcons /></div>
+    </div>
+    <div>
+      <h2 class="text-lg font-semibold">Visit us</h2>
+      <address class="mt-2 text-sm not-italic text-cream/90">{site.address.display}</address>
+      <a href={directionsUrl} target="_blank" rel="noopener" class="mt-2 inline-block text-sm underline">Get directions</a>
+    </div>
+    <div>
+      <h2 class="text-lg font-semibold">Opening hours</h2>
+      <dl class="mt-2 space-y-1 text-sm text-cream/90">
+        {hours.weekly.map((d) => <div class="flex justify-between gap-3"><dt>{d.day.slice(0, 3)}</dt><dd class="text-right">{fmtPeriods(d)}</dd></div>)}
+      </dl>
+    </div>
+    <div>
+      <h2 class="text-lg font-semibold">Get in touch</h2>
+      <ul class="mt-2 space-y-1 text-sm">
+        <li><a class="underline" href={`tel:${site.phone.tel}`}>{site.phone.display}</a></li>
+        <li><a class="underline" href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a class="underline" href="/privacy">Privacy notice</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="border-t border-cream/20 py-4 text-center text-xs text-cream/70">© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+</footer>

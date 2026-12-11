@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Form from '../components/Form.astro';
+import DeliveryButtons from '../components/DeliveryButtons.astro';
+import { site, whatsappUrl } from '../lib/site';
+---
+<Base title="Reservations" description={`Book a table at ${site.name}, or order delivery and takeaway.`}>
+  <div class="mx-auto max-w-6xl px-4 pt-10">
+    <h1 class="text-4xl font-bold md:text-5xl">Reservations</h1>
+    <div class="mt-8 grid gap-10 md:grid-cols-[3fr_2fr]">
+      <section aria-labelledby="book">
+        <h2 id="book" class="mb-4 text-2xl font-bold">Book a table</h2>
+        {site.booking.url
+          ? <a href={site.booking.url} target="_blank" rel="noopener" class="btn btn-primary">Book online</a>
+          : <Form kind="reservation" />}
+      </section>
+      <div class="space-y-8">
+        <section aria-labelledby="grp">
+          <h2 id="grp" class="text-2xl font-bold">Groups &amp; private dining</h2>
+          <p class="mt-2">{site.groupDining}</p>
+          <p class="mt-2 text-sm"><a class="underline" href={`tel:${site.phone.tel}`}>{site.phone.display}</a> · <a class="underline" href={whatsappUrl} target="_blank" rel="noopener">WhatsApp</a> · <a class="underline" href={`mailto:${site.email}`}>{site.email}</a></p>
+        </section>
+        <section aria-labelledby="del">
+          <h2 id="del" class="text-2xl font-bold">Delivery &amp; takeaway</h2>
+          <p class="mt-2 mb-3">Prefer to eat at home? Order through your favourite app.</p>
+          <DeliveryButtons />
+        </section>
+      </div>
+    </div>
+  </div>
+</Base>

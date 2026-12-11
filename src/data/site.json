@@ -1,0 +1,45 @@
+{
+  "name": "RecipeSecrets",
+  "tagline": "[REPLACE: one-line tagline] Recipes worth keeping secret.",
+  "cuisine": "[REPLACE: cuisine]",
+  "area": "[REPLACE: area]",
+  "priceRange": "$$",
+  "description": "[REPLACE: one-sentence description of the restaurant for search results]",
+  "address": {
+    "display": "[REPLACE: street address], Singapore [REPLACE: postcode]",
+    "street": "[REPLACE: street address]",
+    "postalCode": "000000",
+    "country": "SG",
+    "lat": 1.3521,
+    "lng": 103.8198,
+    "mapQuery": "Singapore"
+  },
+  "phone": { "display": "+65 6000 0000 [REPLACE]", "tel": "+6560000000" },
+  "whatsapp": { "number": "6560000000", "message": "Hi RecipeSecrets, I'd like to ask about..." },
+  "email": "replace-me@example.com",
+  "booking": { "url": "", "note": "Leave url empty to use the on-site enquiry form. Paste a Chope/TableCheck link to use that instead." },
+  "delivery": [
+    { "name": "GrabFood", "url": "https://food.grab.com/sg/en/" },
+    { "name": "foodpanda", "url": "https://www.foodpanda.sg/" },
+    { "name": "Deliveroo", "url": "https://deliveroo.com.sg/" }
+  ],
+  "socials": [
+    { "name": "Instagram", "url": "https://www.instagram.com/" },
+    { "name": "Facebook", "url": "https://www.facebook.com/" },
+    { "name": "TikTok", "url": "https://www.tiktok.com/" }
+  ],
+  "transport": {
+    "mrt": "[REPLACE: nearest MRT station and walking time]",
+    "bus": "[REPLACE: nearest bus stop and services]",
+    "parking": "[REPLACE: parking information]"
+  },
+  "dietary": "[REPLACE: Halal certification or dietary notes]",
+  "groupDining": "[REPLACE: Group and private dining note, e.g. rooms for 10 to 30 guests. Call or WhatsApp us to plan your event.]",
+  "announcement": { "enabled": false, "text": "[REPLACE: e.g. Open on Chinese New Year Eve until 3pm]" },
+  "analytics": { "plausibleDomain": "" },
+  "menuNotes": {
+    "allergen": "Please tell us about any allergies before ordering. Dishes may contain traces of nuts, shellfish, gluten, egg, soy or dairy.",
+    "pricing": "Prices are in SGD and subject to 10% service charge and prevailing GST."
+  },
+  "ogImage": "/images/og.png"
+}

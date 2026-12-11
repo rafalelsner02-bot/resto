@@ -1,0 +1,22 @@
+---
+import { hours } from '../lib/site';
+
+---
+<span class="open-badge inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-sm font-semibold text-ink" data-hours={JSON.stringify(hours)} role="status">
+  <span class="dot inline-block h-2.5 w-2.5 rounded-full bg-muted" aria-hidden="true"></span>
+  <span class="label">Checking hours…</span>
+  <noscript>See opening hours below</noscript>
+</span>
+<script>
+  import { openStatus } from '../lib/hours';
+  const paint = () => {
+    document.querySelectorAll<HTMLElement>('.open-badge').forEach((el) => {
+      const s = openStatus(JSON.parse(el.dataset.hours!));
+      el.querySelector('.label')!.textContent = s.text;
+      el.querySelector('.dot')!.className = `dot inline-block h-2.5 w-2.5 rounded-full ${s.open ? 'bg-green-600' : 'bg-chilli'}`;
+    });
+  };
+  paint();
+  setInterval(paint, 60000);
+</script>
+

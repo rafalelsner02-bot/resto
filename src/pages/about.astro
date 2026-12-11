@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { Content, frontmatter } from '../content/about.md';
+import { site } from '../lib/site';
+---
+<Base title="About" description={`The story behind ${site.name}: where the recipes come from and the people who cook them.`}>
+  <div class="mx-auto max-w-6xl px-4 pt-10">
+    <h1 class="text-4xl font-bold md:text-5xl">{frontmatter.title}</h1>
+    <p class="recipe-note mt-3 text-lg">{frontmatter.intro}</p>
+    <div class="prose-story mt-6 max-w-2xl text-lg"><Content /></div>
+
+    <section class="mt-12" aria-labelledby="vals">
+      <h2 id="vals" class="text-3xl font-bold">What we promise</h2>
+      <ul class="mt-5 grid gap-5 md:grid-cols-3">
+        {frontmatter.values.map((v: any) => <li class="recipe-card p-5"><h3 class="text-xl font-semibold">{v.title}</h3><p class="recipe-note mt-2">{v.text}</p></li>)}
+      </ul>
+    </section>
+
+    <section class="mt-12" aria-labelledby="team">
+      <h2 id="team" class="text-3xl font-bold">The team</h2>
+      <ul class="mt-5 grid gap-5 sm:grid-cols-2">
+        {frontmatter.team.map((m: any) => (
+          <li class="recipe-card flex gap-4 p-4">
+            <img src={m.image} alt={`Portrait of ${m.name}`} width="600" height="600" loading="lazy" class="h-28 w-28 shrink-0 rounded-lg object-cover" />
+            <div><h3 class="text-xl font-semibold">{m.name}</h3><p class="text-sm font-medium text-chilli">{m.role}</p><p class="mt-1 text-sm">{m.bio}</p></div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Base>

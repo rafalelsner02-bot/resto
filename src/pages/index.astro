@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import OpenBadge from '../components/OpenBadge.astro';
+import DishCard from '../components/DishCard.astro';
+import HoursTable from '../components/HoursTable.astro';
+import { site, menu, reviews, bookingUrl, bookingExternal, directionsUrl } from '../lib/site';
+
+const featured = menu.categories.flatMap((c) => c.dishes).filter((d) => d.featured).slice(0, 6);
+---
+<Base schema>
+  <section class="on-dark relative isolate flex min-h-[70vh] items-end bg-ink text-cream">
+    <img src="/images/hero.svg" alt="[REPLACE: describe the hero photo]" width="1920" height="1080" fetchpriority="high" class="absolute inset-0 -z-10 h-full w-full object-cover opacity-70" />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/50 to-transparent"></div>
+    <div class="mx-auto w-full max-w-6xl px-4 pb-12 pt-24">
+      <OpenBadge />
+      <h1 class="mt-4 text-5xl font-bold md:text-7xl">{site.name}</h1>
+      <p class="recipe-note mt-3 max-w-xl text-xl !text-cream/90">{site.tagline}</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href={bookingUrl} class="btn btn-primary" {...(bookingExternal ? { target: '_blank', rel: 'noopener' } : {})}>Book a table</a>
+        <a href="/menu" class="btn btn-secondary">View menu</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-14" aria-labelledby="sig">
+    <h2 id="sig" class="text-3xl font-bold">Signature dishes</h2>
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {featured.map((d) => <DishCard dish={d} />)}
+    </div>
+    <p class="mt-6"><a href="/menu" class="font-semibold text-chilli underline">See the full menu</a></p>
+  </section>
+
+  <section class="mx-auto mt-14 max-w-3xl px-4 text-center" aria-labelledby="story">
+    <h2 id="story" class="text-3xl font-bold">The recipes behind the food</h2>
+    <p class="recipe-note mt-4 text-lg">[REPLACE: two or three sentences teasing the RecipeSecrets story.]</p>
+    <a href="/about" class="btn btn-secondary mt-5">Read our story</a>
+  </section>
+
+  <section class="mx-auto mt-14 max-w-6xl px-4" aria-labelledby="rev">
+    <h2 id="rev" class="text-3xl font-bold">What guests say</h2>
+    <ul class="mt-6 grid gap-5 md:grid-cols-3">
+      {reviews.reviews.slice(0, 3).map((r) => (
+        <li class="recipe-card p-5">
+          <blockquote class="font-display text-lg italic">“{r.text}”</blockquote>
+          <p class="mt-3 text-sm text-muted">{r.name} · {r.source}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="mx-auto mt-14 max-w-6xl px-4" aria-labelledby="visit">
+    <div class="recipe-card grid gap-6 p-6 md:grid-cols-2">
+      <div>
+        <h2 id="visit" class="text-3xl font-bold">Find us</h2>
+        <address class="mt-3 not-italic">{site.address.display}</address>
+        <a href={directionsUrl} target="_blank" rel="noopener" class="btn btn-secondary mt-4">Get directions</a>
+      </div>
+      <div><HoursTable /></div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,86 @@
+---
+interface Props { kind: 'reservation' | 'contact' }
+const { kind } = Astro.props;
+const name = kind === 'reservation' ? 'reservation' : 'contact';
+const sizes = Array.from({ length: 12 }, (_, i) => i + 1);
+---
+<form name={name} method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="bot-field" data-ajax novalidate class="recipe-card space-y-4 p-5">
+  <input type="hidden" name="form-name" value={name} />
+  <p class="hidden" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+
+  <div>
+    <label for={`${name}-name`} class="mb-1 block font-medium">Name <span aria-hidden="true">*</span></label>
+    <input id={`${name}-name`} name="name" required autocomplete="name" class="field" />
+  </div>
+  {kind === 'reservation' && (
+    <div>
+      <label for="r-phone" class="mb-1 block font-medium">Phone <span aria-hidden="true">*</span></label>
+      <input id="r-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" pattern="[+0-9 ()\-]{8,}" class="field" />
+    </div>
+  )}
+  <div>
+    <label for={`${name}-email`} class="mb-1 block font-medium">Email <span aria-hidden="true">*</span></label>
+    <input id={`${name}-email`} name="email" type="email" required autocomplete="email" class="field" />
+  </div>
+  {kind === 'reservation' && (
+    <div class="grid gap-4 sm:grid-cols-3">
+      <div><label for="r-date" class="mb-1 block font-medium">Date <span aria-hidden="true">*</span></label><input id="r-date" name="date" type="date" required class="field" /></div>
+      <div><label for="r-time" class="mb-1 block font-medium">Time <span aria-hidden="true">*</span></label><input id="r-time" name="time" type="time" required class="field" /></div>
+      <div>
+        <label for="r-size" class="mb-1 block font-medium">Party size <span aria-hidden="true">*</span></label>
+        <select id="r-size" name="party_size" required class="field">
+          <option value="">Select</option>
+          {sizes.map((n) => <option value={n}>{n}</option>)}
+          <option value="13+">13 or more (group)</option>
+        </select>
+      </div>
+    </div>
+  )}
+  <div>
+    <label for={`${name}-msg`} class="mb-1 block font-medium">{kind === 'reservation' ? 'Notes (allergies, occasion)' : 'Message'} {kind === 'contact' && <span aria-hidden="true">*</span>}</label>
+    <textarea id={`${name}-msg`} name="message" rows="4" required={kind === 'contact'} class="field"></textarea>
+  </div>
+  <p class="text-xs text-muted">We use your details only to reply to this enquiry, in line with Singapore's PDPA. See our <a href="/privacy" class="underline">privacy notice</a>.</p>
+  <button type="submit" class="btn btn-primary">{kind === 'reservation' ? 'Request booking' : 'Send message'}</button>
+  <div class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-ajax]').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('.form-status')!;
+    const date = form.querySelector<HTMLInputElement>('input[type=date]');
+    if (date) date.min = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Singapore' });
+
+    const show = (msg: string, ok: boolean) => {
+      status.textContent = msg;
+      status.className = `form-status rounded-lg p-3 font-medium ${ok ? 'bg-green-100 text-green-900' : 'bg-red-100 text-red-900'}`;
+      status.focus();
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+      if (!form.checkValidity()) {
+        const bad = form.querySelector<HTMLElement>(':invalid')!;
+        bad.setAttribute('aria-invalid', 'true');
+        show('Please check the highlighted field and try again.', false);
+        bad.focus();
+        return;
+      }
+      const data = new FormData(form);
+      if (data.get('bot-field')) return; // honeypot filled: silently drop
+      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      btn.disabled = true;
+      try {
+        const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data as any).toString() });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        show(form.getAttribute('name') === 'reservation'
+          ? 'Thank you! We have your booking request and will confirm by phone or email shortly.'
+          : 'Thank you! Your message has been sent. We will reply soon.', true);
+      } catch {
+        show('Sorry, something went wrong. Please call or WhatsApp us instead.', false);
+      } finally { btn.disabled = false; }
+    });
+  });
+</script>

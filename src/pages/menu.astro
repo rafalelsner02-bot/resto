@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import DishCard from '../components/DishCard.astro';
+import { site, menu, tagLabels, money } from '../lib/site';
+---
+<Base title="Menu" description={`Menu at ${site.name}: starters, mains, desserts and drinks with prices and dietary tags.`}>
+  <div class="mx-auto max-w-6xl px-4 pt-10">
+    <h1 class="text-4xl font-bold md:text-5xl">Menu</h1>
+    <p class="recipe-note mt-2">{site.dietary}</p>
+  </div>
+
+  <nav aria-label="Menu categories" class="sticky top-[57px] z-30 mt-6 border-y border-line bg-cream/95 backdrop-blur">
+    <ul class="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 py-2">
+      {menu.categories.map((c) => <li><a href={`#${c.id}`} class="btn btn-secondary !min-h-10 whitespace-nowrap !py-1.5 text-sm">{c.name}</a></li>)}
+    </ul>
+  </nav>
+
+  <div class="mx-auto max-w-6xl space-y-12 px-4 pt-10">
+    {menu.categories.map((c) => {
+      const withPhoto = c.dishes.filter((d) => 'image' in d && d.image);
+      const plain = c.dishes.filter((d) => !('image' in d && d.image));
+      return (
+        <section id={c.id} aria-labelledby={`h-${c.id}`}>
+          <h2 id={`h-${c.id}`} class="border-b-2 border-chilli pb-2 text-3xl font-bold">{c.name}</h2>
+          {withPhoto.length > 0 && <div class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{withPhoto.map((d) => <DishCard dish={d} showTags />)}</div>}
+          {plain.length > 0 && (
+            <ul class="mt-5 grid gap-x-8 gap-y-5 md:grid-cols-2">
+              {plain.map((d) => (
+                <li>
+                  <div class="flex items-baseline justify-between gap-3 border-b border-dotted border-muted/50 pb-1">
+                    <h3 class="text-lg font-semibold">{d.name}</h3>
+                    <span class="font-semibold text-chilli">{money(d.price)}</span>
+                  </div>
+                  <p class="recipe-note mt-1 text-sm">{d.description}</p>
+                  {d.tags?.length > 0 && <ul class="mt-1.5 flex flex-wrap gap-1.5">{d.tags.map((t) => <li class="rounded-full border border-line bg-paper px-2 py-0.5 text-xs">{tagLabels[t] ?? t}</li>)}</ul>}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      );
+    })}
+    <div class="recipe-card p-5 text-sm">
+      <p><strong>Allergens:</strong> {site.menuNotes.allergen}</p>
+      <p class="mt-2">{site.menuNotes.pricing}</p>
+    </div>
+  </div>
+</Base>

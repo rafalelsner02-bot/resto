@@ -1,0 +1,16 @@
+---
+import { money, tagLabels } from '../lib/site';
+interface Props { dish: { name: string; description: string; price: number; tags?: string[]; image?: string }; showTags?: boolean }
+const { dish, showTags = false } = Astro.props;
+---
+<article class="recipe-card overflow-hidden">
+  {dish.image && <img src={dish.image} alt={`${dish.name}`} width="800" height="600" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover" />}
+  <div class="p-4">
+    <div class="flex items-baseline justify-between gap-3">
+      <h3 class="text-xl font-semibold">{dish.name}</h3>
+      <p class="font-semibold text-chilli">{money(dish.price)}</p>
+    </div>
+    <p class="recipe-note mt-1 text-sm">{dish.description}</p>
+    {showTags && dish.tags?.length ? <ul class="mt-2 flex flex-wrap gap-1.5">{dish.tags.map((t) => <li class="rounded-full border border-line bg-cream px-2 py-0.5 text-xs">{tagLabels[t] ?? t}</li>)}</ul> : null}
+  </div>
+</article>

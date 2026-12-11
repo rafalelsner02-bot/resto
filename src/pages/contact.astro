@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import HoursTable from '../components/HoursTable.astro';
+import MapEmbed from '../components/MapEmbed.astro';
+import Form from '../components/Form.astro';
+import { site, directionsUrl, whatsappUrl } from '../lib/site';
+---
+<Base title="Contact" description={`Address, map, opening hours, phone and WhatsApp for ${site.name}.`}>
+  <div class="mx-auto max-w-6xl px-4 pt-10">
+    <h1 class="text-4xl font-bold md:text-5xl">Contact &amp; location</h1>
+    <div class="mt-8 grid gap-8 md:grid-cols-2">
+      <section aria-labelledby="addr">
+        <h2 id="addr" class="text-2xl font-bold">Find us</h2>
+        <address class="mt-2 not-italic">{site.address.display}</address>
+        <ul class="mt-4 space-y-1 text-sm">
+          <li><strong>MRT:</strong> {site.transport.mrt}</li>
+          <li><strong>Bus:</strong> {site.transport.bus}</li>
+          <li><strong>Parking:</strong> {site.transport.parking}</li>
+        </ul>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a href={directionsUrl} target="_blank" rel="noopener" class="btn btn-primary">Get directions</a>
+          <a href={`tel:${site.phone.tel}`} class="btn btn-secondary">Call {site.phone.display}</a>
+          <a href={whatsappUrl} target="_blank" rel="noopener" class="btn btn-secondary">WhatsApp us</a>
+        </div>
+        <p class="mt-3 text-sm">Email: <a class="underline" href={`mailto:${site.email}`}>{site.email}</a></p>
+      </section>
+      <section aria-labelledby="hrs">
+        <h2 id="hrs" class="text-2xl font-bold">Opening hours</h2>
+        <div class="mt-2"><HoursTable /></div>
+      </section>
+    </div>
+    <div class="mt-8"><MapEmbed /></div>
+    <section class="mt-12 max-w-2xl" aria-labelledby="msg">
+      <h2 id="msg" class="mb-4 text-2xl font-bold">Send us a message</h2>
+      <Form kind="contact" />
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,17 @@
+{
+  "instagram": "https://www.instagram.com/",
+  "images": [
+    { "src": "/images/gallery-1.svg", "alt": "[REPLACE: describe photo 1]" },
+    { "src": "/images/gallery-2.svg", "alt": "[REPLACE: describe photo 2]" },
+    { "src": "/images/gallery-3.svg", "alt": "[REPLACE: describe photo 3]" },
+    { "src": "/images/gallery-4.svg", "alt": "[REPLACE: describe photo 4]" },
+    { "src": "/images/gallery-5.svg", "alt": "[REPLACE: describe photo 5]" },
+    { "src": "/images/gallery-6.svg", "alt": "[REPLACE: describe photo 6]" },
+    { "src": "/images/gallery-7.svg", "alt": "[REPLACE: describe photo 7]" },
+    { "src": "/images/gallery-8.svg", "alt": "[REPLACE: describe photo 8]" },
+    { "src": "/images/gallery-9.svg", "alt": "[REPLACE: describe photo 9]" },
+    { "src": "/images/gallery-10.svg", "alt": "[REPLACE: describe photo 10]" },
+    { "src": "/images/gallery-11.svg", "alt": "[REPLACE: describe photo 11]" },
+    { "src": "/images/gallery-12.svg", "alt": "[REPLACE: describe photo 12]" }
+  ]
+}

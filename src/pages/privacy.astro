@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/site';
+---
+<Base title="Privacy notice" description={`How ${site.name} handles your personal data under Singapore's PDPA.`}>
+  <div class="prose-story mx-auto max-w-2xl px-4 pt-10">
+    <h1 class="mb-4 text-4xl font-bold">Privacy notice</h1>
+    <p class="recipe-note">[REPLACE: have this notice reviewed before launch. This is a starting draft only.]</p>
+    <h2 class="mt-6 mb-2 text-2xl font-bold">What we collect</h2>
+    <p>When you use our reservation or contact forms we collect your name, email, phone number (reservations only), booking details and any message or notes you write.</p>
+    <h2 class="mt-6 mb-2 text-2xl font-bold">Why we collect it</h2>
+    <p>We use it only to reply to your enquiry or to manage your booking. We do not sell your data or use it for marketing without your consent.</p>
+    <h2 class="mt-6 mb-2 text-2xl font-bold">Who sees it</h2>
+    <p>Our staff and our website form provider, which delivers the form to us by email. We keep enquiries for [REPLACE: retention period, e.g. 12 months].</p>
+    <h2 class="mt-6 mb-2 text-2xl font-bold">Your rights</h2>
+    <p>Under Singapore's Personal Data Protection Act (PDPA) you may ask to access, correct or withdraw consent for your data. Contact us at <a class="underline" href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    <h2 class="mt-6 mb-2 text-2xl font-bold">Analytics</h2>
+    <p>{site.analytics.plausibleDomain ? 'We use privacy-friendly analytics that does not use cookies or track individuals.' : 'This site currently uses no analytics or tracking cookies.'}</p>
+  </div>
+</Base>

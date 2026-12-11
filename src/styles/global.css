@@ -1,0 +1,41 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/inter";
+
+@theme {
+  --color-ink: #1f1b18;
+  --color-cream: #faf3e6;
+  --color-paper: #fffaf0;
+  --color-chilli: #a8281d;
+  --color-chilli-dark: #8a2017;
+  --color-saffron: #e0a526;
+  --color-muted: #5c524a;
+  --color-line: #e3d6bf;
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 8.5rem; }
+body { background: var(--color-cream); color: var(--color-ink); font-family: var(--font-sans); }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; }
+
+:focus-visible { outline: 3px solid var(--color-chilli); outline-offset: 3px; border-radius: 4px; }
+.on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--color-saffron); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: .5rem; padding: .75rem 1.25rem; font-weight: 600; min-height: 2.75rem; transition: background-color .15s; }
+.btn-primary { background: var(--color-chilli); color: #fff; }
+.btn-primary:hover { background: var(--color-chilli-dark); }
+.btn-secondary { border: 2px solid currentColor; }
+.btn-secondary:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+
+/* recipe-card motif */
+.recipe-note { font-family: var(--font-display); font-style: italic; color: var(--color-muted); }
+.recipe-card { background: var(--color-paper); border: 1px solid var(--color-line); border-radius: .75rem; box-shadow: 0 1px 0 var(--color-line), 0 8px 20px -14px rgb(0 0 0 / .35); }
+
+.field { display: block; width: 100%; border: 1px solid #8a7d6d; border-radius: .5rem; background: #fff; padding: .6rem .75rem; min-height: 2.75rem; }
+.prose-story p { margin-bottom: 1rem; line-height: 1.75; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}

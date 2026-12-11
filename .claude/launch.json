@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "preview", "runtimeExecutable": "C:\\Users\\rafal\\tools\\node-x\\node-v26.15.0-win-arm64\\node.exe", "runtimeArgs": ["node_modules/astro/bin/astro.mjs", "preview", "--port", "4321"], "port": 4321 }
+  ]
+}
